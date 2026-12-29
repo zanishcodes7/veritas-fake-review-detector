@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works — Veritas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body class="page-how-it-works">
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="parallax-backdrop" aria-hidden="true">
+    <div class="parallax-layer layer-city" data-depth="0.15"></div>
+    <div class="parallax-layer layer-grid" data-depth="0.35"></div>
+    <div class="parallax-layer layer-particles" data-depth="0.6"></div>
+  </div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="/index.html"><span class="brand-mark" aria-hidden="true"></span><span>VERITAS</span></a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+      <nav id="navMenu" class="nav-links" aria-label="Primary Navigation">
+        <a href="/index.html">Introduction</a>
+        <a href="/problem.html">The Problem</a>
+        <a href="/solution.html">Our Solution</a>
+        <a href="/how-it-works.html" class="active">How It Works</a>
+        <a href="/detector.html">Try the Detector</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container hiw-container">
+    <section class="page-header reveal-3d">
+      <span class="eyebrow">PIPELINE</span>
+      <h1>How the detector works</h1>
+      <p class="subtitle">Ten stages from screenshot to verdict. Hover or tap a stage for a plain-language explanation.</p>
+    </section>
+
+    <section class="hiw-flow-section" aria-label="Ten-stage review detection pipeline">
+      <div class="hiw-flow-stage">
+        <!-- Desktop snake connector line (row 1 L->R, drop right, row 2 R->L) -->
+        <svg class="hiw-snake-svg" viewBox="0 0 1000 320" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="veritasSnakeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff2e4d" />
+              <stop offset="55%" stop-color="#ff6b9a" />
+              <stop offset="100%" stop-color="#ffb347" />
+            </linearGradient>
+          </defs>
+          <path
+            class="hiw-snake-path"
+            d="M 100 68 L 900 68 C 958 68, 958 252, 900 252 L 100 252"
+            fill="none"
+            stroke="url(#veritasSnakeGrad)"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </svg>
+
+        <!-- Mobile vertical timeline line -->
+        <div class="hiw-mobile-line" aria-hidden="true"></div>
+
+        <ol class="hiw-steps">
+          <!-- 1 -->
+          <li class="hiw-node" data-step="1">
+            <button type="button" class="hiw-node-btn" aria-label="Step 1: Capture" aria-expanded="false">
+              <span class="hiw-circle"><span>1</span></span>
+            </button>
+            <div class="hiw-meta">
+              <h2 class="hiw-title">Capture</h2>
+              <p class="hiw-sub">Paste, upload a shot, or type a review.</p>
+            </div>
+            <div class="hiw-flip-popover" role="region" aria-label="Step 1 details">
+              <div class="hiw-flip-inner">
+                <div class="hiw-flip-face hiw-flip-front">
+                  <svg class="hiw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                    <circle cx="12" cy="13" r="4" />
+                  </svg>
+                  <span>Capture</span>
+                </div>
+                <div class="hiw-flip-face hiw-flip-back">
+                  <p>Paste or upload a review screenshot, or type a single review directly into the detector.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 2 -->
+          <li class="hiw-node" data-step="2">
+            <button type="button" class="hiw-node-btn" aria-label="Step 2: Read the image" aria-expanded="false">
+              <span class="hiw-circle"><span>2</span></span>
+            </button>
+            <div class="hiw-meta">
+              <h2 class="hiw-title">Read the image</h2>
+              <p class="hiw-sub">Vision OCR reads text, ratings, and dates.</p>
+            </div>
+            <div class="hiw-flip-popover" role="region" aria-label="Step 2 details">
+              <div class="hiw-flip-inner">
+                <div class="hiw-flip-face hiw-flip-front">
+                  <svg class="hiw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <span>Read the image</span>
+                </div>
+                <div class="hiw-flip-face hiw-flip-back">
+                  <p>A vision model reads the review text, reviewer names, star ratings, and dates from your screenshot.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 3 -->
+          <li class="hiw-node" data-step="3">
+            <button type="button" class="hiw-node-btn" aria-label="Step 3: Split into reviews" aria-expanded="false">
+              <span class="hiw-circle"><span>3</span></span>
+            </button>
+            <div class="hiw-meta">
+              <h2 class="hiw-title">Split into reviews</h2>
+              <p class="hiw-sub">Separates blocks into individual entries.</p>
+            </div>
+            <div class="hiw-flip-popover" role="region" aria-label="Step 3 details">
+              <div class="hiw-flip-inner">
+                <div class="hiw-flip-face hiw-flip-front">
+                  <svg class="hiw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="6" cy="6" r="3" />
+                    <circle cx="6" cy="18" r="3" />
+                    <line x1="20" y1="4" x2="8.12" y2="15.88" />
+                    <line x1="14.47" y1="14.48" x2="20" y2="20" />
+                    <line x1="8.12" y1="8.12" x2="12" y2="12" />
+                  </svg>
+                  <span>Split into reviews</span>
+                </div>
+                <div class="hiw-flip-face hiw-flip-back">
+                  <p>Raw extracted text is segmented into distinct customer reviews so each one can be audited on its own.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 4 -->
+          <li class="hiw-node" data-step="4">
+            <button type="button" class="hiw-node-btn" aria-label="Step 4: Clean the text" aria-expanded="false">
+              <span class="hiw-circle"><span>4</span></span>
+            </button>
+            <div class="hiw-meta">
+              <h2 class="hiw-title">Clean the text</h2>
+              <p class="hiw-sub">Normalises casing, symbols, and duplicates.</p>
+            </div>
+            <div class="hiw-flip-popover" role="region" aria-label="Step 4 details">
+              <div class="hiw-flip-inner">
+                <div class="hiw-flip-face hiw-flip-front">
+                  <svg class="hiw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13L9 4l-5 5 9 9 5-5z" />
+                    <path d="M2 20h10" />
+                    <path d="M15 7l2 2" />
+                  </svg>
+                  <span>Clean the text</span>
+                </div>
+                <div class="hiw-flip-face hiw-flip-back">
+                  <p>Text is lowercased, stripped of stray symbols and extra spaces, and deduplicated before scoring.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 5 -->
+          <li class="hiw-node" data-step="5">
+            <button type="button" class="hiw-node-btn" aria-label="Step 5: Convert to numbers" aria-expanded="false">
+              <span class="hiw-circle"><span>5</span></span>
+            </button>
+            <div class="hiw-meta">
+              <h2 class="hiw-title">Convert to numbers</h2>
+              <p class="hiw-sub">TF-IDF maps words to importance weights.</p>
+            </div>
+            <div class="hiw-flip-popover" role="region" aria-label="Step 5 details">
+              <div class="hiw-flip-inner">
+                <div class="hiw-flip-face hiw-flip-front">
+                  <svg class="hiw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="4" y1="9" x2="20" y2="9" />
+                    <line x1="4" y1="15" x2="20" y2="15" />
+                    <line x1="10" y1="3" x2="8" y2="21" />
+                    <line x1="16" y1="3" x2="14" y2="21" />
+                  </svg>
+                  <span>Convert to numbers</span>
+                </div>
+                <div class="hiw-flip-face hiw-flip-back">
+                  <p>TF-IDF turns each review into numerical word-importance weights that classifiers can compare.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 6 -->
+          <li class="hiw-node" data-step="6">
+            <button type="button" class="hiw-node-btn" aria-label="Step 6: Two ML models" aria-expanded="false">
+              <span class="hiw-circle"><span>6</span></span>
+            </button>
+            <div class="hiw-meta">
+              <h2 class="hiw-title">Two ML models</h2>
+              <p class="hiw-sub">Scores each review with two classifiers.</p>
+            </div>
+            <div class="hiw-flip-popover" role="region" aria-label="Step 6 details">
+              <div class="hiw-flip-inner">
+                <div class="hiw-flip-face hiw-flip-front">
+                  <svg class="hiw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9.5" cy="12" r="5.5" />
+                    <circle cx="14.5" cy="12" r="5.5" />
+                  </svg>
+                  <span>Two ML models</span>
+                </div>
+                <div class="hiw-flip-face hiw-flip-back">
+                  <p>Each review is evaluated by two trained classifiers—such as Logistic Regression and Naive Bayes—for cross-checking.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 7 -->
+          <li class="hiw-node" data-step="7">
+            <button type="button" class="hiw-node-btn" aria-label="Step 7: Combine the scores" aria-expanded="false">
+              <span class="hiw-circle"><span>7</span></span>
+            </button>
+            <div class="hiw-meta">
+              <h2 class="hiw-title">Combine the scores</h2>
+              <p class="hiw-sub">Averages outputs into one confidence score.</p>
+            </div>
+            <div class="hiw-flip-popover" role="region" aria-label="Step 7 details">
+              <div class="hiw-flip-inner">
+                <div class="hiw-flip-face hiw-flip-front">
+                  <svg class="hiw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="3" x2="12" y2="21" />
+                    <path d="M5 7h14" />
+                    <path d="M5 7l-2 6h4l-2-6z" />
+                    <path d="M19 7l-2 6h4l-2-6z" />
+                    <line x1="8" y1="21" x2="16" y2="21" />
+                  </svg>
+                  <span>Combine the scores</span>
+                </div>
+                <div class="hiw-flip-face hiw-flip-back">
+                  <p>Both model probabilities are blended into a single calibrated confidence value for every review.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 8 -->
+          <li class="hiw-node" data-step="8">
+            <button type="button" class="hiw-node-btn" aria-label="Step 8: Overall verdict" aria-expanded="false">
+              <span class="hiw-circle"><span>8</span></span>
+            </button>
+            <div class="hiw-meta">
+              <h2 class="hiw-title">Overall verdict</h2>
+              <p class="hiw-sub">Trust rating and fake-review share.</p>
+            </div>
+            <div class="hiw-flip-popover" role="region" aria-label="Step 8 details">
+              <div class="hiw-flip-inner">
+                <div class="hiw-flip-face hiw-flip-front">
+                  <svg class="hiw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z" />
+                    <polyline points="9 12 11 14 15 10" />
+                  </svg>
+                  <span>Overall verdict</span>
+                </div>
+                <div class="hiw-flip-face hiw-flip-back">
+                  <p>All reviews are rolled up into a High, Medium, or Low trust rating and a percentage of likely fake reviews.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 9 -->
+          <li class="hiw-node" data-step="9">
+            <button type="button" class="hiw-node-btn" aria-label="Step 9: Explanation" aria-expanded="false">
+              <span class="hiw-circle"><span>9</span></span>
+            </button>
+            <div class="hiw-meta">
+              <h2 class="hiw-title">Explanation</h2>
+              <p class="hiw-sub">Shows label, confidence, and main signal.</p>
+            </div>
+            <div class="hiw-flip-popover" role="region" aria-label="Step 9 details">
+              <div class="hiw-flip-inner">
+                <div class="hiw-flip-face hiw-flip-front">
+                  <svg class="hiw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 18h6" />
+                    <path d="M10 22h4" />
+                    <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
+                  </svg>
+                  <span>Explanation</span>
+                </div>
+                <div class="hiw-flip-face hiw-flip-back">
+                  <p>Each review displays its label, confidence bar, and the primary linguistic or rating cue behind the decision.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 10 -->
+          <li class="hiw-node" data-step="10">
+            <button type="button" class="hiw-node-btn" aria-label="Step 10: Feedback loop" aria-expanded="false">
+              <span class="hiw-circle"><span>10</span></span>
+            </button>
+            <div class="hiw-meta">
+              <h2 class="hiw-title">Feedback loop</h2>
+              <p class="hiw-sub">Correct or wrong labels guide retraining.</p>
+            </div>
+            <div class="hiw-flip-popover" role="region" aria-label="Step 10 details">
+              <div class="hiw-flip-inner">
+                <div class="hiw-flip-face hiw-flip-front">
+                  <svg class="hiw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="23 4 23 10 17 10" />
+                    <polyline points="1 20 1 14 7 14" />
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                  </svg>
+                  <span>Feedback loop</span>
+                </div>
+                <div class="hiw-flip-face hiw-flip-back">
+                  <p>Mark any result as correct or wrong so verified examples can retrain the models in future cycles.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Dashed curved return arrow from Step 10 back to Step 1 -->
+        <div class="hiw-loop-wrap" aria-label="Feedback loop returns to step 1">
+          <svg class="hiw-loop-svg" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <marker id="hiwLoopArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ffb347" />
+              </marker>
+            </defs>
+            <path
+              class="hiw-loop-path"
+              d="M 900 12 C 975 72, 920 98, 500 98 C 80 98, 25 72, 100 18"
+              fill="none"
+              stroke="#ffb347"
+              stroke-width="2"
+              stroke-dasharray="7 7"
+              marker-end="url(#hiwLoopArrow)"
+            />
+          </svg>
+          <span class="hiw-loop-label">Feedback loop</span>
+        </div>
+
+        <!-- Mobile return indicator at bottom of vertical timeline -->
+        <div class="hiw-mobile-return" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 14 4 9 9 4" />
+            <path d="M20 20v-7a4 4 0 0 0-4-4H4" />
+          </svg>
+          <span class="hiw-loop-label">Feedback loop back to Step 1</span>
+        </div>
+      </div>
+
+      <p class="hiw-info-strip reveal-3d">
+        Verified labels from Step 10 are used to retrain the models in Step 6 over time.
+      </p>
+    </section>
+
+    <section class="hiw-timing-chips reveal-3d" aria-label="Typical processing times">
+      <span class="hiw-chip">Single review: under 1 s</span>
+      <span class="hiw-chip">Screenshot with 10 reviews: a few seconds</span>
+      <span class="hiw-chip">Model retraining: periodic, offline</span>
+    </section>
+
+    <section class="tech-section reveal-3d" aria-labelledby="techHeading">
+      <span class="eyebrow">Stack</span>
+      <h2 id="techHeading">Technologies used</h2>
+      <div class="tech-row">
+        <span class="tech-pill">Python</span>
+        <span class="tech-pill">Flask</span>
+        <span class="tech-pill">scikit-learn</span>
+        <span class="tech-pill">HTML</span>
+        <span class="tech-pill">CSS</span>
+        <span class="tech-pill">JavaScript</span>
+        <span class="tech-pill">Gemini API (vision)</span>
+        <span class="tech-pill">Tesseract OCR (optional fallback)</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Veritas — Fake Product Review Detector</span>
+      <span>© <span id="year">2026</span></span>
+    </div>
+  </footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

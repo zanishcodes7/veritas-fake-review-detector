@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Problem — Veritas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="parallax-backdrop" aria-hidden="true">
+    <div class="parallax-layer layer-city" data-depth="0.15"></div>
+    <div class="parallax-layer layer-grid" data-depth="0.35"></div>
+    <div class="parallax-layer layer-particles" data-depth="0.6"></div>
+  </div>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="/index.html"><span class="brand-mark" aria-hidden="true"></span><span>VERITAS</span></a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+      <nav id="navMenu" class="nav-links" aria-label="Primary Navigation">
+        <a href="/index.html">Introduction</a>
+        <a href="/problem.html" class="active">The Problem</a>
+        <a href="/solution.html">Our Solution</a>
+        <a href="/how-it-works.html">How It Works</a>
+        <a href="/detector.html">Try the Detector</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="page-header reveal-3d"><span class="eyebrow">The Problem</span><h1>What happens without a fake review detector?</h1></section>
+    <section class="cards-grid reveal-3d" aria-label="Problems Caused by Fake Reviews">
+      <article class="card tilt-card"><div class="gloss" aria-hidden="true"></div><div class="icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></div><span class="label-gold">01 · Buyers</span><h2>Financial Loss</h2><p>Buyers lose money on products that do not match the hype.</p></article>
+      <article class="card tilt-card"><div class="gloss" aria-hidden="true"></div><div class="icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18" /><path d="M7 14l4-4 3 3 5-6" /></svg></div><span class="label-gold">02 · Merchants</span><h2>Unfair Competition</h2><p>Honest sellers lose sales to competitors who buy fake reviews.</p></article>
+      <article class="card tilt-card"><div class="gloss" aria-hidden="true"></div><div class="icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 9h10M7 13h6" /></svg></div><span class="label-gold">03 · Scale</span><h2>Moderation Bottleneck</h2><p>Platforms cannot check millions of reviews by hand.</p></article>
+      <article class="card tilt-card"><div class="gloss" aria-hidden="true"></div><div class="icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z" /><path d="M9.5 14.5l5-5M14.5 14.5l-5-5" /></svg></div><span class="label-gold">04 · Ecosystem</span><h2>Eroding Trust</h2><p>Trust in online shopping falls, and people stop reading reviews at all.</p></article>
+    </section>
+    <section class="scenario-box reveal-3d" aria-labelledby="scenarioHeading">
+      <span class="eyebrow">Scenario</span>
+      <h2 id="scenarioHeading">Before &amp; After a Five-Star Trap</h2>
+      <div class="before-after">
+        <div class="panel before-panel"><span class="tag-bad">Before</span><p>A buyer sees 400 glowing five-star reviews praising battery life and orders immediately. The package arrives with cheap plastic parts, dies in an hour, and support ignores refund requests.</p></div>
+        <div class="panel after-panel"><span class="tag-gold">After</span><p>With a clear risk check before checkout, repetitive praise templates stand out immediately—prompting the buyer to inspect independent specs or skip the listing.</p></div>
+      </div>
+    </section>
+    <p class="closing-highlight reveal-3d">Without detection, fake reviews keep getting more convincing.</p>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><span>Veritas — Fake Product Review Detector</span><span>© <span id="year">2026</span></span></div></footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

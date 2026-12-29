@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+data/*.csv
+!data/batch_test.csv
+models/*.json
+!models/advanced_metrics.json

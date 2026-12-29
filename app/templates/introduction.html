@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERITAS 3D — Introduction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="ambient-rays" aria-hidden="true"></div>
+  <div class="shell">
+    {% include "_header.html" %}
+
+    <section class="page-hero" data-tilt>
+      <span class="sec-num mono">01 // INTRODUCTION</span>
+      <h2>What VERITAS Audit Is</h2>
+      <p>
+        VERITAS is a forensic review-verification application trained on 40,432 product reviews (balanced 50/50 between
+        <strong>Computer-Generated [CG]</strong> and <strong>Original [OR]</strong> reviews). It pairs out-of-fold TF-IDF/NLP
+        probabilities with a LightGBM meta-model and behavioral signals.
+      </p>
+    </section>
+
+    <section class="page-cards">
+      <article class="info-slab" data-tilt>
+        <span class="sec-num mono">BASELINE</span>
+        <h3>TF-IDF + Logistic Regression</h3>
+        <p>93.38% accuracy, 0.9333 F1, and 0.9830 ROC-AUC on the 8,087-row test split.</p>
+      </article>
+      <article class="info-slab" data-tilt>
+        <span class="sec-num mono">ADVANCED MODEL</span>
+        <h3>LightGBM + OOF Text Signals</h3>
+        <p>95.35% accuracy, 0.9535 F1, and 0.9906 ROC-AUC using length, punctuation, caps ratio, hype hits, and duplicates.</p>
+      </article>
+      <article class="info-slab" data-tilt>
+        <span class="sec-num mono">NEXT STEP</span>
+        <h3>Interactive Scanner</h3>
+        <p><a href="/scanner" class="inline-cta">Open the Scanner -></a> to test single reviews or audit CSV exports.</p>
+      </article>
+    </section>
+  </div>
+  <script src="/static/script.js"></script>
+</body>
+</html>

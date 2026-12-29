@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veritas — Fake Product Review Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Multi-layer parallax night-city backdrop -->
+  <div class="parallax-backdrop" aria-hidden="true">
+    <div class="parallax-layer layer-city" data-depth="0.15"></div>
+    <div class="parallax-layer layer-grid" data-depth="0.35"></div>
+    <div class="parallax-layer layer-particles" data-depth="0.6"></div>
+  </div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>VERITAS</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="navMenu" class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="active">Introduction</a>
+        <a href="problem.html">The Problem</a>
+        <a href="solution.html">Our Solution</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="detector.html">Try the Detector</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-section reveal-3d">
+      <div class="billboard" id="heroBillboard">
+        <div class="billboard-glow" aria-hidden="true"></div>
+        <span class="eyebrow">AI Forensic Audit</span>
+        <h1>Can you trust that review?</h1>
+        <p class="subtitle">A machine learning tool that spots fake product reviews before they mislead you.</p>
+        <div class="hero-actions">
+          <a href="how-it-works.html" class="btn btn-secondary magnetic">See How It Works</a>
+          <a href="detector.html" class="btn btn-primary magnetic">Try the Detector</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro-block reveal-3d" aria-labelledby="introHeading">
+      <span class="eyebrow">Overview</span>
+      <h2 id="introHeading">Why Review Authenticity Matters</h2>
+      <p class="lead">
+        Online shopping relies on reviews, but many are written by bots or paid writers. Veritas combines
+        text feature analysis with machine learning to surface suspicious phrasing and give shoppers and teams
+        a clearer signal before making a decision.
+      </p>
+    </section>
+
+    <section class="stats-grid reveal-3d" aria-label="Key Statistics">
+      <!-- Edit data-target and data-suffix values as needed -->
+      <article class="card tilt-card">
+        <div class="gloss" aria-hidden="true"></div>
+        <span class="label-gold">Market Risk</span>
+        <div class="stat-value">
+          <span class="counter" data-target="33" data-suffix="%">0%</span>
+        </div>
+        <p class="stat-caption">1 in 3 reviews may be unreliable</p>
+      </article>
+
+      <article class="card tilt-card">
+        <div class="gloss" aria-hidden="true"></div>
+        <span class="label-gold">Inference Speed</span>
+        <div class="stat-value">
+          <span class="counter" data-target="120" data-suffix="ms">0ms</span>
+        </div>
+        <p class="stat-caption">Real-time check</p>
+      </article>
+
+      <article class="card tilt-card">
+        <div class="gloss" aria-hidden="true"></div>
+        <span class="label-gold">Ensemble Depth</span>
+        <div class="stat-value">
+          <span class="counter" data-target="2" data-suffix=" Models">0 Models</span>
+        </div>
+        <p class="stat-caption">Two ML models</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Veritas — Fake Product Review Detector</span>
+      <span>© <span id="year">2026</span></span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

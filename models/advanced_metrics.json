@@ -1,0 +1,22 @@
+{
+  "accuracy": 0.9535056263138371,
+  "precision": 0.9541738915035918,
+  "recall": 0.9527578530793965,
+  "f1": 0.9534653465346534,
+  "roc_auc": 0.9905596318312072,
+  "features_used": [
+    "rating",
+    "char_len",
+    "word_count",
+    "avg_word_len",
+    "excl_count",
+    "quest_count",
+    "upper_ratio",
+    "unique_word_ratio",
+    "hype_count",
+    "sentiment_compound",
+    "rating_sentiment_gap",
+    "is_duplicate_text",
+    "oof_text_prob"
+  ]
+}

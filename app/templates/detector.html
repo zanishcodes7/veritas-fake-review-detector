@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Try the Detector — Veritas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="parallax-backdrop" aria-hidden="true">
+    <div class="parallax-layer layer-city" data-depth="0.15"></div>
+    <div class="parallax-layer layer-grid" data-depth="0.35"></div>
+    <div class="parallax-layer layer-particles" data-depth="0.6"></div>
+  </div>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="/index.html"><span class="brand-mark" aria-hidden="true"></span><span>VERITAS</span></a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+      <nav id="navMenu" class="nav-links" aria-label="Primary Navigation">
+        <a href="/index.html">Introduction</a>
+        <a href="/problem.html">The Problem</a>
+        <a href="/solution.html">Our Solution</a>
+        <a href="/how-it-works.html">How It Works</a>
+        <a href="/detector.html" class="active">Try the Detector</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container detector-container">
+    <section class="page-header reveal-3d"><span class="eyebrow">Live Workbench</span><h1>Check a review</h1></section>
+
+    <section class="detector-panel reveal-3d" aria-label="Review Analyzer">
+      <div id="demoBanner" class="demo-banner">
+        Demo mode: connect the backend to get real results
+      </div>
+
+      <div class="mode-tabs" role="tablist" aria-label="Detector Input Mode">
+        <button id="tabTextMode" class="tab-btn active" type="button" role="tab" aria-selected="true">Single Review</button>
+        <button id="tabShotMode" class="tab-btn" type="button" role="tab" aria-selected="false">Analyse a Screenshot</button>
+      </div>
+
+      <!-- Tab 1: Paste a single review -->
+      <div id="textModePanel" role="tabpanel">
+        <form id="detectorForm" novalidate>
+          <label for="reviewInput" class="input-label">Product Review (minimum 40 characters)</label>
+          <textarea id="reviewInput" class="glass-textarea" rows="6" minlength="40" placeholder="Paste a product review here..." aria-describedby="charCount errorMsg" required></textarea>
+          <div class="input-meta">
+            <span id="charCount" class="char-count">0 / 40 characters</span>
+            <span id="errorMsg" class="error-msg" role="alert" aria-live="polite"></span>
+          </div>
+          <button id="analyseBtn" type="submit" class="btn btn-primary magnetic">Analyse Review</button>
+        </form>
+
+        <div id="loadingRingWrap" class="loading-wrap hidden" aria-live="polite">
+          <div class="pulse-ring" aria-hidden="true"></div>
+          <span>Scanning linguistic patterns...</span>
+        </div>
+
+        <article id="resultCard" class="result-card tilt-card hidden" aria-live="polite">
+          <div class="gloss" aria-hidden="true"></div>
+          <div class="result-top">
+            <span id="resultLabel" class="verdict-badge">Likely Genuine</span>
+            <span id="resultConfidence" class="confidence-num">0%</span>
+          </div>
+          <div class="confidence-track" aria-hidden="true"><div id="confidenceFill" class="confidence-fill"></div></div>
+          <p id="resultExplanation" class="result-explanation"></p>
+          <div class="feedback-row" style="margin-top: 12px;">
+            <button type="button" class="feedback-btn" data-feedback="correct">Mark Correct</button>
+            <button type="button" class="feedback-btn" data-feedback="wrong">Mark Wrong</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tab 2: Analyse a Screenshot -->
+      <div id="shotModePanel" class="hidden" role="tabpanel">
+        <div id="dropZone" class="drop-zone" tabindex="0" aria-label="Upload or paste screenshot">
+          <p>Drag &amp; drop a screenshot here, click to browse, or press Ctrl+V to paste</p>
+          <span class="drop-hint">Accepts PNG, JPG, WEBP · Up to 10 MB</span>
+          <input id="shotFileInput" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" class="hidden" />
+        </div>
+
+        <div id="previewBox" class="preview-box hidden">
+          <img id="previewImg" alt="Screenshot thumbnail preview" />
+          <div class="preview-meta">
+            <div id="previewName"></div>
+            <div id="previewSize" class="drop-hint"></div>
+          </div>
+          <button id="removeShotBtn" type="button" class="btn btn-secondary btn-sm">Remove</button>
+        </div>
+
+        <p class="privacy-note">Screenshots are processed and deleted after analysis. We do not store your images.</p>
+        <div id="shotErrorMsg" class="error-msg" role="alert" aria-live="polite" style="margin-top: 10px;"></div>
+
+        <div style="margin-top: 14px;">
+          <button id="analyseShotBtn" type="button" class="btn btn-primary magnetic" disabled>Analyse Screenshot</button>
+        </div>
+
+        <div id="shotProgress" class="progress-tracker hidden" aria-live="polite">
+          <ul class="stage-list">
+            <li class="stage-item" data-stage="0"><span class="pulse-ring"></span><span>Reading image</span></li>
+            <li class="stage-item" data-stage="1"><span class="pulse-ring"></span><span>Extracting reviews</span></li>
+            <li class="stage-item" data-stage="2"><span class="pulse-ring"></span><span>Checking each review</span></li>
+            <li class="stage-item" data-stage="3"><span class="pulse-ring"></span><span>Building overall verdict</span></li>
+          </ul>
+        </div>
+
+        <section id="shotResults" class="hidden" aria-label="Screenshot Audit Results">
+          <article class="overall-card card tilt-card">
+            <div class="gloss" aria-hidden="true"></div>
+            <span class="eyebrow">Overall Verdict</span>
+            <div class="overall-grid">
+              <div class="metric-box"><span>Overall Trust</span><strong id="overallTrust">-</strong></div>
+              <div class="metric-box"><span>Likely Fake</span><strong id="overallFakePct">0%</strong></div>
+              <div class="metric-box"><span>Avg Confidence</span><strong id="overallAvgConf">0%</strong></div>
+            </div>
+            <div class="stacked-bar" aria-hidden="true">
+              <div id="barGenuine" class="bar-genuine" style="width: 0%;"></div>
+              <div id="barFake" class="bar-fake" style="width: 0%;"></div>
+            </div>
+            <div class="overall-actions">
+              <span id="barLegend" class="drop-hint"></span>
+              <button id="downloadCsvBtn" type="button" class="btn btn-secondary btn-sm">Download report</button>
+            </div>
+          </article>
+
+          <div id="extractedReviewsList" class="reviews-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><span>Veritas — Fake Product Review Detector</span><span>© <span id="year">2026</span></span></div></footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

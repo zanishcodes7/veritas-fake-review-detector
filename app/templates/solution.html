@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Solution — Veritas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="parallax-backdrop" aria-hidden="true">
+    <div class="parallax-layer layer-city" data-depth="0.15"></div>
+    <div class="parallax-layer layer-grid" data-depth="0.35"></div>
+    <div class="parallax-layer layer-particles" data-depth="0.6"></div>
+  </div>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="/index.html"><span class="brand-mark" aria-hidden="true"></span><span>VERITAS</span></a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+      <nav id="navMenu" class="nav-links" aria-label="Primary Navigation">
+        <a href="/index.html">Introduction</a>
+        <a href="/problem.html">The Problem</a>
+        <a href="/solution.html" class="active">Our Solution</a>
+        <a href="/how-it-works.html">How It Works</a>
+        <a href="/detector.html">Try the Detector</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="page-header reveal-3d"><span class="eyebrow">Our Solution</span><h1>What our detector solves</h1></section>
+    <section class="cards-grid reveal-3d" aria-label="Detector Solutions">
+      <article class="card tilt-card"><div class="gloss" aria-hidden="true"></div><span class="label-gold">01 · Buyer Protection</span><h2>Confident Decisions</h2><p>Flags suspicious reviews so buyers can decide with more confidence.</p></article>
+      <article class="card tilt-card"><div class="gloss" aria-hidden="true"></div><span class="label-gold">02 · Fair Commerce</span><h2>Level Playing Field</h2><p>Protects honest sellers by reducing the impact of fake reviews.</p></article>
+      <article class="card tilt-card"><div class="gloss" aria-hidden="true"></div><span class="label-gold">03 · Automation</span><h2>Instant Throughput</h2><p>Checks reviews automatically, so platforms can scale.</p></article>
+      <article class="card tilt-card"><div class="gloss" aria-hidden="true"></div><span class="label-gold">04 · Clarity</span><h2>Readable Risk</h2><p>Gives a clear score, so trust decisions are easy to understand.</p></article>
+    </section>
+    <section class="table-section reveal-3d" aria-labelledby="compareHeading">
+      <span class="eyebrow">Side-by-Side</span>
+      <h2 id="compareHeading">Comparison</h2>
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead><tr><th>Without the detector</th><th>With the detector</th></tr></thead>
+          <tbody>
+            <tr><td>Star ratings are easily skewed by synthetic praise.</td><td>Suspicious reviews are flagged before they distort averages.</td></tr>
+            <tr><td>Manual spot-checking cannot keep up with new listings.</td><td>Automated scoring handles single reviews and batches quickly.</td></tr>
+            <tr><td>Shoppers guess whether a review is real or scripted.</td><td>Confidence scores and explanations make risk visible.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cta-center"><a href="/detector.html" class="btn btn-primary magnetic">Try it now</a></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><span>Veritas — Fake Product Review Detector</span><span>© <span id="year">2026</span></span></div></footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
